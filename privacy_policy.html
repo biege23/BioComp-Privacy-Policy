@@ -38,6 +38,11 @@
       font-size: 1.375rem;
       color: #1e293b;
     }
+    h3 {
+      margin-top: 1.75rem;
+      font-size: 1.1rem;
+      color: #334155;
+    }
     p {
       margin: 1.1rem 0;
       color: #1f2937;
@@ -77,56 +82,139 @@
   <main>
     <header>
       <h1>Privacy Policy</h1>
-      <p><strong>Last updated:</strong> 27 September 2025</p>
+      <p><strong>Last updated:</strong> 30 September 2025</p>
       <p>
-        This Privacy Policy explains how <strong>BioComp</strong> ("the App") collects, uses, and shares information when you use the App.
-        By using the App, you agree to the collection and use of information in accordance with this policy.
+        This Privacy Policy explains how <strong>BioComp</strong> ("the App") collects, uses, and shares information when you interact with our
+        wellness tracking, analytics, advertising, and BYOM (Bring Your Own Model) features. By using the App, you agree to the practices
+        described below. If you do not agree, please uninstall the App and discontinue use.
       </p>
     </header>
 
-    <section id="camera">
-      <h2>Camera</h2>
+    <section id="information-we-collect">
+      <h2>Information We Collect</h2>
+      <h3>Information you provide</h3>
+      <ul>
+        <li>Account details you optionally supply via Google Sign-In (such as display name and email address).</li>
+        <li>Profile data, wellness entries, notes, meal photos, biometrics, sensor readings you import, goals, and journal tags.</li>
+        <li>Promo codes, creator IDs, and feedback that you submit within subscription or support flows.</li>
+        <li>API keys and endpoint settings that you save for BYOM integrations. These keys are encrypted with secure storage on your device.</li>
+      </ul>
+      <h3>Information we collect automatically</h3>
+      <ul>
+        <li>Device and app telemetry (device model, OS version, app version, preferred language, timezone) to diagnose issues.</li>
+        <li>Usage metrics (screen views, feature taps, subscription funnel events) gathered through Firebase Analytics.</li>
+        <li>Error and crash diagnostics collected with Firebase Crashlytics.</li>
+        <li>Ad impressions, engagement, and install identifiers captured by Google Mobile Ads SDK.</li>
+        <li>Install attribution data (campaign, referrer string, promo code) provided by the Google Play Install Referrer API.</li>
+        <li>Push notification tokens issued by Firebase Cloud Messaging to deliver reminders and updates.</li>
+      </ul>
+      <h3>Information from device sensors & peripherals</h3>
+      <ul>
+        <li>Camera input for barcode scanning, OCR, and image labeling. Images stay local unless you choose to export or sync them.</li>
+        <li>Microphone audio snippets used in speech-to-text dictation. Processing is performed by the on-device speech recognizer; recordings are not stored.</li>
+        <li>Motion and health sensors (pedometer, wearable BLE data, heart-rate, etc.) when you grant permission for personalized insights.</li>
+      </ul>
+    </section>
+
+    <section id="how-we-use-information">
+      <h2>How We Use Information</h2>
+      <ul>
+        <li>Provide core functionality such as tracking biometrics, syncing wearable data, and delivering personalized insights.</li>
+        <li>Process subscriptions, validate promotional offers, and recognize referral partners.</li>
+        <li>Improve stability, performance, and user experience via analytics and crash diagnostics.</li>
+        <li>Show contextual advertising to free-tier users and measure ad performance.</li>
+        <li>Send reminders, habit nudges, and account notifications that you opt in to receive.</li>
+        <li>Enable BYOM conversations by routing your prompts to the AI provider you select.</li>
+      </ul>
+    </section>
+
+    <section id="third-parties">
+      <h2>Advertising, Analytics & Third-Party Providers</h2>
+      <p>We integrate with the following partners. Each partner processes data under its own privacy policy.</p>
+      <ul>
+        <li><strong>Google Firebase</strong> (Analytics, Crashlytics, Cloud Messaging): usage analytics, crash reports, push notification delivery.</li>
+        <li><strong>Google Mobile Ads (AdMob)</strong>: ad requests, impressions, click signals, coarse location (by IP), and install identifiers.</li>
+        <li><strong>Google Play Billing & Play Store</strong>: subscription purchases, purchase tokens, and status updates (we do not receive your full payment instrument details).</li>
+        <li><strong>Google Play Install Referrer API</strong>: campaign identifiers, promo codes, and creator IDs attributed to your install.</li>
+        <li><strong>Speech recognition services</strong> supplied by your device OS for dictation features.</li>
+        <li><strong>BYOM providers</strong> chosen by you (for example OpenAI-compatible endpoints). Prompts and context data are sent only to the provider you configure.</li>
+      </ul>
+      <p>You can review the privacy terms of each provider through their respective websites. We recommend checking them before enabling the related feature.</p>
+    </section>
+
+    <section id="subscriptions-and-payments">
+      <h2>Subscriptions & Payments</h2>
       <p>
-        The App requests access to your device camera to provide features such as barcode scanning, optical character recognition (OCR), and
-        nutrition lookup from images. Camera data is processed locally on your device whenever possible; images captured for analysis are stored
-        locally and only uploaded if you explicitly choose to share them (for example, when you attach an image to a journal entry and choose to
-        upload it to a cloud service).
-      </p>
-      <p>
-        If any image is uploaded to third-party services (for example, nutrition APIs), you will be shown an explicit confirmation before the upload
-        occurs and the target service will be named.
+        Purchases are handled through Google Play Billing. We receive transaction tokens, product identifiers, pricing information, and promo code metadata to manage your subscription status, calculate creator revenue share, and fulfill benefits. Your card or payment account details are never transmitted to or stored by BioComp.
       </p>
     </section>
 
-    <section id="data-collected">
-      <h2>Data Collected</h2>
-      <ul>
-        <li>Camera images (only when you take or permit an image to be captured).</li>
-        <li>Optional metadata you enter (tags, notes, portion sizes) when creating journal entries.</li>
-      </ul>
+    <section id="byom">
+      <h2>BYOM (Bring Your Own Model)</h2>
       <p>
-        We do not collect personal identifiers (name, email) unless you explicitly provide them through an account sign-up or external sign-in feature.
+        When you connect an external AI provider, the App stores your API credentials encrypted on-device using secure storage. Prompts, conversation history segments, and optional journal context that you choose to send are transmitted directly to that provider. BioComp does not proxy, log, or monetize this traffic, but the provider’s own terms apply. You can clear saved credentials and history at any time from the BYOM settings screen.
       </p>
+    </section>
+
+    <section id="data-storage">
+      <h2>Data Storage & Retention</h2>
+      <ul>
+        <li>Most wellness records and preferences are stored locally on your device. If you enable backups or exports, copies may exist in the destination service you select.</li>
+        <li>Analytics and crash diagnostics are retained by Firebase according to Google’s default retention windows (currently up to 26 months for aggregated analytics and 90 days for Crashlytics logs).</li>
+        <li>AdMob keeps advertising identifiers and event data per its policy requirements.</li>
+        <li>Install referrer data is stored for attribution and fraud prevention for up to 24 months.</li>
+        <li>Subscription records are retained while your plan is active and for legally required bookkeeping periods thereafter.</li>
+      </ul>
+      <p>You can delete locally stored data from within the App. Uninstalling the App removes local data from your device.</p>
+    </section>
+
+    <section id="data-sharing">
+      <h2>How We Share Information</h2>
+      <ul>
+        <li>With service providers listed above to operate analytics, subscriptions, messaging, and ads.</li>
+        <li>With creators or partners when you redeem a promo code so that referral rewards can be calculated (shared data is limited to aggregate attribution metrics, not your journal content).</li>
+        <li>If required by law, court order, or to protect our rights, property, or safety.</li>
+        <li>In connection with a business transfer such as a merger, acquisition, or asset sale, subject to continued protection of your data.</li>
+      </ul>
+      <p>We do not sell your personal information.</p>
     </section>
 
     <section id="choices">
-      <h2>Your Choices</h2>
+      <h2>Your Rights & Choices</h2>
+      <ul>
+        <li>Review, edit, or delete wellness entries from within the App.</li>
+        <li>Export data or backups using the in-app export tools.</li>
+        <li>Revoke permissions (camera, microphone, sensors, notifications) in your device settings.</li>
+        <li>Reset advertising identifiers through your device operating system.</li>
+        <li>Opt out of analytics by disabling "Usage & Diagnostics" in Settings → Privacy.</li>
+        <li>Reset BYOM credentials and history in Settings → AI Providers.</li>
+        <li>Request access to or deletion of any identifiable data we hold about you by emailing us.</li>
+      </ul>
+    </section>
+
+    <section id="children">
+      <h2>Children’s Privacy</h2>
+      <p>The App is designed for adults and not directed to children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us data, contact us so we can delete it.</p>
+    </section>
+
+    <section id="changes">
+      <h2>Changes to This Policy</h2>
       <p>
-        You can revoke camera access at any time via your device settings. You can delete any locally stored images or journal entries from within the app.
+        We may update this Privacy Policy to reflect new features, legal requirements, or best practices. Material changes will be communicated via in-app notice or app store update notes. Please review the policy periodically.
       </p>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
       <p>
-        If you have any questions about this privacy policy, contact: <a href="mailto:tammytam2386@gmail.com">ConsumerRelations</a>
+        Questions or requests? Email us at <a href="mailto:tammytam2386@gmail.com">ConsumerRelations</a>. We aim to respond within 30 days.
       </p>
     </section>
 
-    <footer>s
+    <footer>
       <p>
         This page is intended for hosting and linking in the Google Play Console. Ensure the URL is publicly accessible (HTTPS), non-geofenced,
-        and kept up to date with the app’s data practices.
+        and kept up to date with the App’s data practices.
       </p>
     </footer>
   </main>
